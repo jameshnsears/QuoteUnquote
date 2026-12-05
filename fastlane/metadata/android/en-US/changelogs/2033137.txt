@@ -1,0 +1,2 @@
+- Dev: Bump dependencies
+- Dev: Android Studio Rabbit 2 | 2026.2.2 Patch 1
