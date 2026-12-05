@@ -47,15 +47,16 @@ class NotificationDailyAlarmTest {
         every { AlarmManagerHelper.canScheduleExactAlarms(any()) } returns true
         every { mockNotificationsPreferences.eventDaily } returns true
 
-        val notificationDailyAlarm = object : NotificationDailyAlarm(context, widgetId) {
-            init {
-                // Injects mock via reflection or by overriding the field if possible.
-                // Since it's protected and initialized in constructor, we might need to use reflection.
-                val field = NotificationDailyAlarm::class.java.getDeclaredField("notificationsPreferences")
-                field.isAccessible = true
-                field.set(this, mockNotificationsPreferences)
+        val notificationDailyAlarm =
+            object : NotificationDailyAlarm(context, widgetId) {
+                init {
+                    // Injects mock via reflection or by overriding the field if possible.
+                    // Since it's protected and initialized in constructor, we might need to use reflection.
+                    val field = NotificationDailyAlarm::class.java.getDeclaredField("notificationsPreferences")
+                    field.isAccessible = true
+                    field.set(this, mockNotificationsPreferences)
+                }
             }
-        }
 
         notificationDailyAlarm.setAlarm()
 
@@ -68,13 +69,14 @@ class NotificationDailyAlarmTest {
         every { AlarmManagerHelper.canScheduleExactAlarms(any()) } returns false
         every { mockNotificationsPreferences.eventDaily } returns true
 
-        val notificationDailyAlarm = object : NotificationDailyAlarm(context, widgetId) {
-            init {
-                val field = NotificationDailyAlarm::class.java.getDeclaredField("notificationsPreferences")
-                field.isAccessible = true
-                field.set(this, mockNotificationsPreferences)
+        val notificationDailyAlarm =
+            object : NotificationDailyAlarm(context, widgetId) {
+                init {
+                    val field = NotificationDailyAlarm::class.java.getDeclaredField("notificationsPreferences")
+                    field.isAccessible = true
+                    field.set(this, mockNotificationsPreferences)
+                }
             }
-        }
 
         notificationDailyAlarm.setAlarm()
 
@@ -90,13 +92,14 @@ class NotificationDailyAlarmTest {
             mockAlarmManager.setExactAndAllowWhileIdle(any(), any(), any())
         } throws SecurityException("Exact alarm permission not granted")
 
-        val notificationDailyAlarm = object : NotificationDailyAlarm(context, widgetId) {
-            init {
-                val field = NotificationDailyAlarm::class.java.getDeclaredField("notificationsPreferences")
-                field.isAccessible = true
-                field.set(this, mockNotificationsPreferences)
+        val notificationDailyAlarm =
+            object : NotificationDailyAlarm(context, widgetId) {
+                init {
+                    val field = NotificationDailyAlarm::class.java.getDeclaredField("notificationsPreferences")
+                    field.isAccessible = true
+                    field.set(this, mockNotificationsPreferences)
+                }
             }
-        }
 
         notificationDailyAlarm.setAlarm()
 

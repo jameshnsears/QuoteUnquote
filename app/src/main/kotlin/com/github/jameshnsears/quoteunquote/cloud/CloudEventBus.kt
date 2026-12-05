@@ -12,7 +12,5 @@ object CloudEventBus {
     }
 
     @JvmStatic
-    fun getEvents(): Observable<String> {
-        return eventSubject
-    }
+    fun getEvents(): Observable<String> = eventSubject
 }

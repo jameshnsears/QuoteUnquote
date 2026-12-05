@@ -207,6 +207,7 @@ class QuoteUnquoteWidgetTest {
     }
 
     @Test
+    @Suppress("DEPRECATION")
     fun onReceive_MyPackageReplaced() {
         val intent = Intent(Intent.ACTION_MY_PACKAGE_REPLACED)
 

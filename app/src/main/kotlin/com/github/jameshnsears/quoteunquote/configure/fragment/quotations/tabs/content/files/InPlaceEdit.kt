@@ -178,8 +178,7 @@ fun inPlaceEditList(filesCsvViewModel: FilesCsvViewModel) {
                                 }
 
                                 focusManager.clearFocus()
-                            }
-                            .padding(top = 3.dp)
+                            }.padding(top = 3.dp)
                             .padding(3.dp)
                             .focusable(),
                 ) {

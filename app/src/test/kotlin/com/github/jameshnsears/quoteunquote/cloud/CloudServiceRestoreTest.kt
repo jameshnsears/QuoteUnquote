@@ -96,11 +96,12 @@ class CloudServiceRestoreTest {
         every { anyConstructed<SyncPreferences>().archiveSharedStorage = any() } just Runs
 
         val latch = CountDownLatch(1)
-        val disposable = CloudEventBus.getEvents().subscribe { event ->
-            if (event == SyncFragment.CLOUD_SERVICE_COMPLETED) {
-                latch.countDown()
+        val disposable =
+            CloudEventBus.getEvents().subscribe { event ->
+                if (event == SyncFragment.CLOUD_SERVICE_COMPLETED) {
+                    latch.countDown()
+                }
             }
-        }
 
         val serviceController = Robolectric.buildService(CloudServiceRestore::class.java, intent)
         val service = serviceController.create().get()
@@ -126,11 +127,12 @@ class CloudServiceRestoreTest {
         every { anyConstructed<CloudTransfer>().isInternetAvailable } returns false
 
         val latch = CountDownLatch(1)
-        val disposable = CloudEventBus.getEvents().subscribe { event ->
-            if (event == SyncFragment.CLOUD_SERVICE_COMPLETED) {
-                latch.countDown()
+        val disposable =
+            CloudEventBus.getEvents().subscribe { event ->
+                if (event == SyncFragment.CLOUD_SERVICE_COMPLETED) {
+                    latch.countDown()
+                }
             }
-        }
 
         val serviceController = Robolectric.buildService(CloudServiceRestore::class.java, intent)
         serviceController.create().get().onStartCommand(intent, 0, 1)
@@ -162,11 +164,12 @@ class CloudServiceRestoreTest {
         every { anyConstructed<TransferRestore>().requestJson(any()) } returns "{}"
 
         val latch = CountDownLatch(1)
-        val disposable = CloudEventBus.getEvents().subscribe { event ->
-            if (event == SyncFragment.CLOUD_SERVICE_COMPLETED) {
-                latch.countDown()
+        val disposable =
+            CloudEventBus.getEvents().subscribe { event ->
+                if (event == SyncFragment.CLOUD_SERVICE_COMPLETED) {
+                    latch.countDown()
+                }
             }
-        }
 
         val serviceController = Robolectric.buildService(CloudServiceRestore::class.java, intent)
         serviceController.create().get().onStartCommand(intent, 0, 1)

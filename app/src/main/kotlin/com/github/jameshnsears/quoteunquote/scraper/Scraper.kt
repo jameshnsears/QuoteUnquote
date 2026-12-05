@@ -55,31 +55,29 @@ class Scraper {
     fun getQuotation(
         document: Document,
         xpath: String = "//*[@id=\"votd_wrapper\"]/div/div/div[1]/div[2]/p[1]",
-    ): String {
-        return try {
+    ): String =
+        try {
             getXpath(document, xpath)
         } catch (e: ScraperXpathException) {
             throw ScraperQuotationException(e.message)
         }
-    }
 
     @Throws(ScraperSourceException::class)
     fun getSource(
         document: Document,
         xpath: String = "//*[@id=\"votd_wrapper\"]/div/div/div[1]/div[2]/p[2]",
-    ): String {
-        return try {
+    ): String =
+        try {
             getXpath(document, xpath)
         } catch (e: ScraperXpathException) {
             throw ScraperSourceException(e.message)
         }
-    }
 
     private fun getXpath(
         document: Document,
         xpath: String,
-    ): String {
-        return try {
+    ): String =
+        try {
             val xpathResult = document.selectXpath(xpath).text()
 
             if (xpathResult == "") throw ScraperXpathException("")
@@ -91,5 +89,4 @@ class Scraper {
         } catch (e: Exception) {
             throw ScraperXpathException(e.message)
         }
-    }
 }

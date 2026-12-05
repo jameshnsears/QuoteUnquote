@@ -144,7 +144,8 @@ class SyncFragmentTest : ShadowLoggingHelper() {
                 fragment.enableUI(false)
                 assertThat(fragment.fragmentSyncBinding!!.buttonBackup.isEnabled, `is`(false))
 
-                com.github.jameshnsears.quoteunquote.cloud.CloudEventBus.post(SyncFragment.CLOUD_SERVICE_COMPLETED)
+                com.github.jameshnsears.quoteunquote.cloud.CloudEventBus
+                    .post(SyncFragment.CLOUD_SERVICE_COMPLETED)
 
                 ShadowLooper.idleMainLooper()
 

@@ -16,6 +16,7 @@ class WidgetToolbarFirstTest : QuoteUnquoteModelUtility() {
     private val quoteUnquoteWidget = spyk<QuoteUnquoteWidget>()
     private val appWidgetManager = mockk<AppWidgetManager>()
 
+    @Suppress("DEPRECATION")
     fun setup() {
         insertQuotationTestData01(true)
 

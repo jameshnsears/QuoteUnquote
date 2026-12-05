@@ -54,7 +54,10 @@ abstract class DatabaseTestHelper {
         databaseRepositoryDouble.insertQuotations(useInternalDatabase, quotationEntityList)
     }
 
-    fun setDefaultQuotationAll(useInternalDatabase: Boolean, widgetId: Int) {
+    fun setDefaultQuotationAll(
+        useInternalDatabase: Boolean,
+        widgetId: Int,
+    ) {
         databaseRepositoryDouble.markAsPrevious(
             useInternalDatabase,
             widgetId,
@@ -69,7 +72,10 @@ abstract class DatabaseTestHelper {
         )
     }
 
-    fun setDefaultQuotationAuthor(useInternalDatabase: Boolean, widgetId: Int) {
+    fun setDefaultQuotationAuthor(
+        useInternalDatabase: Boolean,
+        widgetId: Int,
+    ) {
         databaseRepositoryDouble.markAsPrevious(
             useInternalDatabase,
             widgetId,
@@ -78,7 +84,10 @@ abstract class DatabaseTestHelper {
         )
     }
 
-    fun setDefaultQuotationSearch(useInternalDatabase: Boolean, widgetId: Int) {
+    fun setDefaultQuotationSearch(
+        useInternalDatabase: Boolean,
+        widgetId: Int,
+    ) {
         databaseRepositoryDouble.markAsPrevious(
             useInternalDatabase,
             widgetId,
@@ -91,8 +100,7 @@ abstract class DatabaseTestHelper {
         databaseRepositoryDouble.markAsFavourite(useInternalDatabase, getDefaultQuotation(useInternalDatabase).digest)
     }
 
-    fun getDefaultQuotation(useInternalDatabase: Boolean): QuotationEntity =
-        databaseRepositoryDouble.getQuotation(useInternalDatabase, DatabaseRepository.getDefaultQuotationDigest(useInternalDatabase))
+    fun getDefaultQuotation(useInternalDatabase: Boolean): QuotationEntity = databaseRepositoryDouble.getQuotation(useInternalDatabase, DatabaseRepository.getDefaultQuotationDigest(useInternalDatabase))
 
     fun populateInternal(widgetId: Int) {
         insertInternalQuotations()
