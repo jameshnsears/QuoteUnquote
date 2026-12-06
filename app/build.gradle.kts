@@ -361,8 +361,6 @@ android {
         warningsAsErrors = false
         baseline = file("$rootDir/config/lint/baseline.xml")
         checkAllWarnings = true
-        htmlReport = true
-        xmlReport = true
     }
 }
 
