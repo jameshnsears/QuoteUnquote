@@ -12,11 +12,10 @@ concurrency:
 
 env:
   CACHE_VERSION: 1
-  API_LEVEL: 36
 
 jobs:
   androidTest:
-    name: ${{ matrix.flavor }}
+    name: ${{ matrix.flavor }}-api${{ matrix.api-level }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -25,6 +24,7 @@ jobs:
       fail-fast: true
       matrix:
         flavor: [ fdroid, googleplay ]
+        api-level: [ 36, 30 ]
         include:
           - flavor: fdroid
             gradle_task: :app:connectedFdroidDebugAndroidTestCoverage
@@ -65,7 +65,7 @@ jobs:
         uses: ./.github/actions/get-avd-info
         id: avd-info
         with:
-          api-level: ${{ env.API_LEVEL }}
+          api-level: ${{ matrix.api-level }}
 
       - name: Cache AVD
         uses: actions/cache@v6
@@ -74,13 +74,13 @@ jobs:
           path: |
             ~/.android/avd/*
             ~/.android/adb*
-          key: ${{ runner.os }}-avd-${{ env.CACHE_VERSION }}-${{ steps.avd-info.outputs.arch }}-${{ steps.avd-info.outputs.target }}-${{ env.API_LEVEL }}
+          key: ${{ runner.os }}-avd-${{ env.CACHE_VERSION }}-${{ steps.avd-info.outputs.arch }}-${{ steps.avd-info.outputs.target }}-${{ matrix.api-level }}
 
       - name: Create AVD snapshot
         if: steps.avd-cache.outputs.cache-hit != 'true'
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ env.API_LEVEL }}
+          api-level: ${{ matrix.api-level }}
           arch: ${{ steps.avd-info.outputs.arch }}
           target: ${{ steps.avd-info.outputs.target }}
           disable-animations: true
@@ -107,7 +107,7 @@ jobs:
       - name: Run androidTests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ env.API_LEVEL }}
+          api-level: ${{ matrix.api-level }}
           arch: ${{ steps.avd-info.outputs.arch }}
           target: ${{ steps.avd-info.outputs.target }}
           disable-animations: true
@@ -120,7 +120,7 @@ jobs:
             ./gradlew ${{ matrix.gradle_task }} --stacktrace
 
       - name: codecov
-        if: matrix.flavor == 'googleplay'
+        if: matrix.flavor == 'googleplay' && matrix.api-level == 36
         uses: codecov/codecov-action@v7
         with:
           fail_ci_if_error: true
@@ -135,14 +135,14 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.flavor }}-logcat-${{ env.API_LEVEL }}
+          name: ${{ matrix.flavor }}-logcat-${{ matrix.api-level }}
           path: logcat.txt
 
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.flavor }}-${{ env.API_LEVEL }}
+          name: ${{ matrix.flavor }}-${{ matrix.api-level }}
           path: |
             **/build/reports/*
             **/build/outputs/*/connected/*

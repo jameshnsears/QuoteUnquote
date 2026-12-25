@@ -7,7 +7,7 @@ QuoteUnquote is an Android quotation app and configurable home-screen widget. Th
 - Root modules: `:app`, `:cloudLib`, `:utilsLib`.
 - `settings.gradle.kts` maps `:cloudLib` and `:utilsLib` to `QuoteUnquote.cloudLib/cloudLib/` and `QuoteUnquote.utilsLib/utilsLib/`.
 - `QuoteUnquote.cloudLib.functions/` is a separate Python cloud backend; it is not an Android Gradle module.
-- Java 17, Kotlin 2.5, Gradle 9.6, AGP 9.2.1, compile/target SDK 37, and min SDK 31.
+- Java 17, Kotlin 2.5, Gradle 9.6, AGP 9.2.1, compile/target SDK 37, and min SDK 30.
 - Dependencies and versions are centralized in `gradle/libs.versions.toml`. Update it and the relevant module build file instead of adding ad hoc versions.
 
 ## Architecture

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Widget provider info as read on API 31+ (Android 12+).
+
+    Adds the API 31+ attributes on top of the API 30 baseline in
+    res/xml/quote_unquote_widget_info.xml. Keep the shared attributes
+    identical to that file.
+
+    android:radius is what lets the launcher mask the widget surface to the
+    same 12dp corners. API 30 has neither host masking nor outline clipping
+    (clipToOutline is API 31+), so corners there are square - cosmetic only.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:configure="com.github.jameshnsears.quoteunquote.configure.ConfigureActivity"
+    android:description="@string/preview_description"
+    android:initialKeyguardLayout="@layout/quote_unquote_widget"
+    android:initialLayout="@layout/quote_unquote_widget"
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:previewImage="@drawable/quote_unquote_widget_preview_image"
+    android:previewLayout="@layout/quote_unquote_widget_preview"
+    android:radius="12dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen|keyguard"
+    android:widgetFeatures="reconfigurable"
+    tools:targetApi="s" />

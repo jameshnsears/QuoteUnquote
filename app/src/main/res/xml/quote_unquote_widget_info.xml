@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Widget provider info as read on API 30 (Android 11), the app minSdk.
+
+    API 31+ only attributes - description, previewLayout, radius,
+    targetCellWidth, targetCellHeight, widgetFeatures - live in
+    res/xml-v31/quote_unquote_widget_info.xml. They are ignored by the API 30
+    parser, which falls back to minWidth/minHeight for sizing and previewImage
+    for the picker preview. android:configure still makes the widget
+    reconfigurable on API 30, without widgetFeatures.
+
+    Keep the shared attributes identical to the xml-v31 variant.
+-->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:configure="com.github.jameshnsears.quoteunquote.configure.ConfigureActivity"
-    android:description="@string/preview_description"
     android:initialKeyguardLayout="@layout/quote_unquote_widget"
     android:initialLayout="@layout/quote_unquote_widget"
     android:minWidth="180dp"
     android:minHeight="110dp"
     android:previewImage="@drawable/quote_unquote_widget_preview_image"
-    android:previewLayout="@layout/quote_unquote_widget_preview"
-    android:radius="12dp"
     android:resizeMode="horizontal|vertical"
-    android:targetCellWidth="4"
-    android:targetCellHeight="2"
     android:updatePeriodMillis="1800000"
-    android:widgetCategory="home_screen|keyguard"
-    android:widgetFeatures="reconfigurable"
-    tools:targetApi="s" />
+    android:widgetCategory="home_screen|keyguard" />

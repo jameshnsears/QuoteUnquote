@@ -339,6 +339,37 @@ class QuoteUnquoteWidgetTest {
 
     @Test
     @Config(sdk = [Build.VERSION_CODES.R])
+    fun widgetLayout_inflatesOnApi30() {
+        // All widget layouts - including the system-theme ones - must inflate
+        // on API 30 without resource/style errors. Rounded-corner clipping is
+        // not asserted here: android:clipToOutline is API 31+, so at the
+        // minSdk there is no framework clipping (cosmetic only; from API 31
+        // the launcher masks via android:radius). Device-side inflation is
+        // covered by WidgetLayoutInflatesTest (androidTest), which runs on
+        // the API 30 emulator in CI.
+        val layouts =
+            listOf(
+                R.layout.quote_unquote_widget,
+                R.layout.quote_unquote_widget_rhs,
+                R.layout.quote_unquote_widget_no_toolbar,
+                R.layout.quote_unquote_widget_system_theme_day,
+                R.layout.quote_unquote_widget_system_theme_day_no_toolbar,
+                R.layout.quote_unquote_widget_system_theme_night,
+                R.layout.quote_unquote_widget_system_theme_night_no_toolbar,
+            )
+        for (layout in layouts) {
+            val view =
+                LayoutInflater.from(context).inflate(
+                    layout,
+                    FrameLayout(context),
+                    false,
+                )
+            assertThat("layout $layout must inflate on API 30", view.background != null, `is`(true))
+        }
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R])
     @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
     fun registerReceivers_usesTwoArgOverloadOnApi30() {
         // registerReceiver(receiver, filter, flags) only exists from API 33, so on
