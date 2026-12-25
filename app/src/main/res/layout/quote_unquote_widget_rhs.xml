@@ -1,10 +1,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    style="@style/WidgetRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/quote_unquote_widget_rounded_corners_clip"
     android:baselineAligned="false"
-    android:clipToOutline="true"
     android:orientation="horizontal"
     tools:viewBindingIgnore="true">
 

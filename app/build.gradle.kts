@@ -472,6 +472,10 @@ dependencies {
     androidTestImplementation(libs.kotlin.test.junit)
 }
 
+// Disabled until compileSdk is bumped to 37.1+: androidx.compose 1.13.1 AARs
+// require compileSdk 37.1, which this module does not yet use. Verified
+// 2026-12-25 via checkFdroidDebugAarMetadata: all 6 findings are the
+// compileSdk requirement - no dependency requires minSdk > 30.
 tasks.matching { it.name.contains("AarMetadata") }.configureEach {
     enabled = false
 }

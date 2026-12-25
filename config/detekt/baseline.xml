@@ -29,7 +29,6 @@
     <ID>SwallowedException:QuoteUnquoteWidgetTest.kt$QuoteUnquoteWidgetTest$e: Exception</ID>
     <ID>SwallowedException:Scraper.kt$Scraper$e: Exception</ID>
     <ID>SwallowedException:Scraper.kt$Scraper$e: ScraperXpathException</ID>
-    <ID>ThrowsCount:Scraper.kt$Scraper$private fun getXpath( document: Document, xpath: String, ): String</ID>
     <ID>TooGenericExceptionCaught:AutoCloudBackup.kt$AutoCloudBackup$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Scraper.kt$Scraper$e: Exception</ID>
     <ID>TooManyFunctions:ContentExternalFileFragment.kt$ContentExternalFileFragment : ContentFragment</ID>

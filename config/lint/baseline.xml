@@ -58,23 +58,23 @@
 
     <issue
         id="GradleDependency"
-        message="A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.19.1"
+        message="A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.20.0"
         errorLine1="    implementation(&quot;androidx.core:core-ktx:1.15.0&quot;) //   # stable, for Liar API: Fatal Exception: java.lang.NoSuchMethodError: No virtual method getRoundedCorner(I)Landroid/view/RoundedCorner; in class Landroid/view/Display"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="build.gradle.kts"
-            line="253"
+            line="251"
             column="20"/>
     </issue>
 
     <issue
         id="GradleDependency"
-        message="A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.19.1"
+        message="A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.20.0"
         errorLine1="    implementation(&quot;androidx.core:core-ktx:1.15.0&quot;) //   # stable, for Liar API: Fatal Exception: java.lang.NoSuchMethodError: No virtual method getRoundedCorner(I)Landroid/view/RoundedCorner; in class Landroid/view/Display"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="build.gradle.kts"
-            line="288"
+            line="286"
             column="20"/>
     </issue>
 
@@ -164,17 +164,6 @@
             file="src/main/kotlin/com/github/jameshnsears/quoteunquote/configure/fragment/quotations/tabs/content/files/InPlaceEdit.kt"
             line="458"
             column="13"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 31"
-        errorLine1="    tools:targetApi=&quot;s&quot; />"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/xml/quote_unquote_widget_info.xml"
-            line="18"
-            column="5"/>
     </issue>
 
     <issue

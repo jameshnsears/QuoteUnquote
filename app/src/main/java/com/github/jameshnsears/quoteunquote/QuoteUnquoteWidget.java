@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -77,7 +78,7 @@ public class QuoteUnquoteWidget extends AppWidgetProvider {
     @Nullable
     private NotificationCoordinator notificationCoordinator;
 
-    @SuppressLint({"UnspecifiedRegisterReceiverFlag", "InlinedApi"})
+    @SuppressLint("UnspecifiedRegisterReceiverFlag")
     private static void registerReceivers(@NonNull Context contextIn) {
         if (!receiversRegistered) {
             Context context = contextIn.getApplicationContext();
@@ -93,7 +94,12 @@ public class QuoteUnquoteWidget extends AppWidgetProvider {
 
             IntentFilter quickBootPowerOn = new IntentFilter();
             quickBootPowerOn.addAction("android.intent.action.QUICKBOOT_POWERON");
-            context.registerReceiver(receiver, quickBootPowerOn, Context.RECEIVER_EXPORTED);
+            // registerReceiver with flags and RECEIVER_EXPORTED require API 33 (Tiramisu)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                context.registerReceiver(receiver, quickBootPowerOn, Context.RECEIVER_EXPORTED);
+            } else {
+                context.registerReceiver(receiver, quickBootPowerOn);
+            }
 
             IntentFilter themeChange = new IntentFilter();
             themeChange.addAction(Intent.ACTION_CONFIGURATION_CHANGED);

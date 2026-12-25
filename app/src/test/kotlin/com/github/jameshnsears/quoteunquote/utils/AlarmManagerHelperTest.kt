@@ -9,7 +9,9 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.spyk
 import io.mockk.unmockkAll
+import io.mockk.verify
 import org.hamcrest.CoreMatchers.`is`
+import org.hamcrest.CoreMatchers.nullValue
 import org.hamcrest.MatcherAssert.assertThat
 import org.junit.After
 import org.junit.Before
@@ -32,6 +34,28 @@ class AlarmManagerHelperTest {
     @After
     fun tearDown() {
         unmockkAll()
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R])
+    fun canScheduleExactAlarms_returnsTrueOnApi30WithoutAlarmManagerLookup() {
+        assertThat(AlarmManagerHelper.canScheduleExactAlarms(context), `is`(true))
+        verify(exactly = 0) { context.getSystemService(Context.ALARM_SERVICE) }
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R])
+    fun createExactAlarmPermissionIntent_returnsNullOnApi30() {
+        assertThat(AlarmManagerHelper.createExactAlarmPermissionIntent(), `is`(nullValue()))
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.S])
+    fun createExactAlarmPermissionIntent_returnsSettingsIntentOnApi31() {
+        assertThat(
+            AlarmManagerHelper.createExactAlarmPermissionIntent()?.action,
+            `is`("android.settings.REQUEST_SCHEDULE_EXACT_ALARM"),
+        )
     }
 
     @Test

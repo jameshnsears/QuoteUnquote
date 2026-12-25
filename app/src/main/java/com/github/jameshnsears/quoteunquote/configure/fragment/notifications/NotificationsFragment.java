@@ -1,7 +1,5 @@
 package com.github.jameshnsears.quoteunquote.configure.fragment.notifications;
 
-import static android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM;
-
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -386,8 +384,11 @@ public class NotificationsFragment extends FragmentCommon {
             boolean isChecked = ((CheckBox) view).isChecked();
             if (isChecked) {
                 if (!AlarmManagerHelper.canScheduleExactAlarms(getContext())) {
-                    ConfigureActivity.launcherInvoked = true;
-                    startActivity(new Intent(ACTION_REQUEST_SCHEDULE_EXACT_ALARM));
+                    Intent intent = AlarmManagerHelper.createExactAlarmPermissionIntent();
+                    if (intent != null) {
+                        ConfigureActivity.launcherInvoked = true;
+                        startActivity(intent);
+                    }
                 }
             }
         });
@@ -442,9 +443,11 @@ public class NotificationsFragment extends FragmentCommon {
             boolean isChecked = ((CheckBox) view).isChecked();
             if (isChecked) {
                 if (!AlarmManagerHelper.canScheduleExactAlarms(getContext())) {
-                    ConfigureActivity.launcherInvoked = true;
-                    Intent intent = new Intent(ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
-                    requestExactAlarmLauncher.launch(intent);
+                    Intent intent = AlarmManagerHelper.createExactAlarmPermissionIntent();
+                    if (intent != null) {
+                        ConfigureActivity.launcherInvoked = true;
+                        requestExactAlarmLauncher.launch(intent);
+                    }
                 }
             }
         });

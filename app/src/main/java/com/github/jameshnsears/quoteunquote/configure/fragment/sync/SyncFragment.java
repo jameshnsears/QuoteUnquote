@@ -1,7 +1,6 @@
 package com.github.jameshnsears.quoteunquote.configure.fragment.sync;
 
 import static android.app.Activity.RESULT_OK;
-import static android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -520,8 +519,11 @@ public class SyncFragment extends FragmentCommon {
         fragmentSyncBinding.switchAutoCloudBackup.setOnCheckedChangeListener((buttonView, isChecked) -> {
                 if (isChecked) {
                     if (!AlarmManagerHelper.canScheduleExactAlarms(getContext())) {
-                        ConfigureActivity.launcherInvoked = true;
-                        startActivity(new Intent(ACTION_REQUEST_SCHEDULE_EXACT_ALARM));
+                        Intent intent = AlarmManagerHelper.createExactAlarmPermissionIntent();
+                        if (intent != null) {
+                            ConfigureActivity.launcherInvoked = true;
+                            startActivity(intent);
+                        }
                         return;
                     }
                 }

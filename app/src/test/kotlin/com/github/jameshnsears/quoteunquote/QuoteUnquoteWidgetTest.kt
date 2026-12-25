@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
+import android.view.LayoutInflater
+import android.widget.FrameLayout
 import android.widget.RemoteViews
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -27,6 +29,7 @@ import io.mockk.spyk
 import io.mockk.unmockkAll
 import io.mockk.verify
 import org.hamcrest.CoreMatchers.equalTo
+import org.hamcrest.CoreMatchers.`is`
 import org.hamcrest.MatcherAssert.assertThat
 import org.junit.After
 import org.junit.Before
@@ -320,6 +323,56 @@ class QuoteUnquoteWidgetTest {
         quoteUnquoteWidget.onReceive(context, intent)
 
         verify { quoteUnquoteWidget.onUpdate(context, mockAppWidgetManager, any()) }
+    }
+
+    @Test
+    fun widgetLayout_appliesRoundedCornerClipToOutline() {
+        val view =
+            LayoutInflater.from(context).inflate(
+                R.layout.quote_unquote_widget,
+                FrameLayout(context),
+                false,
+            )
+
+        assertThat(view.clipToOutline, `is`(true))
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R])
+    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
+    fun registerReceivers_usesTwoArgOverloadOnApi30() {
+        // registerReceiver(receiver, filter, flags) only exists from API 33, so on
+        // API 30 registerReceivers must use the 2-arg overload. Robolectric's shadow
+        // implements both overloads at every SDK level, so verify the overload used
+        // rather than relying on a NoSuchMethodError being thrown.
+        val registeredField = QuoteUnquoteWidget::class.java.getDeclaredField("receiversRegistered")
+        registeredField.isAccessible = true
+        registeredField.setBoolean(null, false)
+
+        val mockContext = mockk<Context>(relaxed = true)
+        every { mockContext.applicationContext } returns mockContext
+        every { mockContext.registerReceiver(any(), any<android.content.IntentFilter>()) } returns null
+        every {
+            mockContext.registerReceiver(any(), any<android.content.IntentFilter>(), any<Int>())
+        } returns null
+
+        val registerReceivers =
+            QuoteUnquoteWidget::class.java.getDeclaredMethod("registerReceivers", Context::class.java)
+        registerReceivers.isAccessible = true
+        registerReceivers.invoke(null, mockContext)
+
+        verify {
+            mockContext.registerReceiver(
+                any(),
+                match<android.content.IntentFilter> {
+                    it.hasAction("android.intent.action.QUICKBOOT_POWERON")
+                },
+            )
+        }
+        verify(exactly = 0) {
+            mockContext.registerReceiver(any(), any<android.content.IntentFilter>(), any<Int>())
+        }
+        assertThat(registeredField.getBoolean(null), `is`(true))
     }
 
     @Test
