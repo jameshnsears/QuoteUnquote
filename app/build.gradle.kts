@@ -228,7 +228,7 @@ android {
     defaultConfig {
         testInstrumentationRunnerArguments += mapOf()
         applicationId = "com.github.jameshnsears.quoteunquote"
-        minSdk = 31
+        minSdk = 30
         targetSdk = 37
 
         versionCode = 2033137

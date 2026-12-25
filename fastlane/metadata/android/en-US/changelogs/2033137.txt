@@ -1,2 +1,3 @@
+- Dev: minSdk = 30
 - Dev: Bump dependencies
-- Dev: Android Studio Rabbit 2 | 2026.2.2 Patch 1
+- Dev: Android Studio Rabbit 3 | 2026.2.3 Patch 1
